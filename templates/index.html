@@ -5,538 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Умный дом под ключ — SmartNest</title>
   <meta name="description" content="Проектируем и устанавливаем умный дом: свет, климат, безопасность, шторы, сцены. Получите расчёт за 1 минуту." />
-  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Preload критического CSS -->
+  <link rel="preload" href="/static/css/style.css" as="style" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+
+  <!-- Preconnect для Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <style>
-    /* ─── Переменные ─────────────────────────────────────────── */
-    :root {
-      --bg: #080c1a;
-      --card: rgba(255,255,255,.04);
-      --card-hover: rgba(255,255,255,.07);
-      --border: rgba(255,255,255,.08);
-      --text: #f0f2ff;
-      --muted: #949dbf;
-      --accent1: #7c3aed;
-      --accent2: #22d3ee;
-      --accent3: #10b981;
-      --radius: 20px;
-      --shadow: 0 20px 60px rgba(0,0,0,.4);
-    }
-
-    /* ─── Базовые стили ──────────────────────────────────────── */
-    *,
-    *::before,
-    *::after { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: 'Inter', system-ui, sans-serif;
-      background: radial-gradient(1000px 600px at 10% 0%, rgba(124,58,237,.20), transparent 60%),
-                  radial-gradient(800px 600px at 90% 20%, rgba(34,211,238,.12), transparent 50%),
-                  linear-gradient(180deg, #080c1a, #040712 100%);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-
-    /* ─── Glass-карточка ─────────────────────────────────────── */
-    .glass {
-      background: var(--card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
-      border-radius: var(--radius);
-    }
-
-    .glass-hover:hover {
-      background: var(--card-hover);
-      border-color: rgba(255,255,255,.12);
-    }
-
-    /* ─── Кнопки ─────────────────────────────────────────────── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 15px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all .25s ease;
-      white-space: nowrap;
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent1), #4f46e5);
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(124,58,237,.25);
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(124,58,237,.35);
-    }
-
-    .btn-secondary {
-      background: rgba(255,255,255,.05);
-      border-color: var(--border);
-      color: var(--text);
-    }
-    .btn-secondary:hover {
-      background: rgba(255,255,255,.10);
-    }
-
-    /* ─── Плашка-тег ─────────────────────────────────────────── */
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.05);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 500;
-      backdrop-filter: blur(14px);
-    }
-
-    /* ─── Секция ─────────────────────────────────────────────── */
-    .section { padding: 90px 0; }
-
-    .section-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .section-title {
-      font-size: clamp(30px, 4vw, 52px);
-      font-weight: 900;
-      letter-spacing: -.04em;
-      line-height: 1.05;
-      margin: 0 0 16px;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      font-size: 18px;
-      max-width: 640px;
-      margin: 0 0 36px;
-    }
-
-    /* ─── Hero ───────────────────────────────────────────────── */
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 8px 16px 8px 8px;
-      border-radius: 999px;
-      background: rgba(16,185,129,.10);
-      border: 1px solid rgba(16,185,129,.15);
-      color: #a7f3d0;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-
-    .hero-badge .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent3);
-      box-shadow: 0 0 0 5px rgba(16,185,129,.15);
-      animation: pulse-dot 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; }
-      50% { opacity: .5; }
-    }
-
-    .hero-stat {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .hero-stat strong {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: -.04em;
-      line-height: 1;
-    }
-
-    .hero-stat span {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* ─── Dashboard-виджет ───────────────────────────────────── */
-    .dash-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .dash-wide { grid-column: 1 / -1; }
-
-    .dash-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      background: rgba(255,255,255,.04);
-      border: 1px solid var(--border);
-    }
-
-    .scene-item {
-      padding: 14px;
-      border-radius: 16px;
-      background: rgba(255,255,255,.03);
-      border: 1px solid rgba(255,255,255,.06);
-    }
-
-    .scene-item .bar {
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255,255,255,.08);
-      overflow: hidden;
-      margin-top: 10px;
-    }
-
-    .scene-item .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent2), var(--accent1));
-    }
-
-    /* ─── Карточка услуги / пакета ───────────────────────────── */
-    .service-card,
-    .package-card {
-      padding: 28px;
-      border-radius: var(--radius);
-      background: var(--card);
-      border: 1px solid var(--border);
-      transition: transform .3s ease, border-color .3s ease;
-    }
-
-    .service-card:hover,
-    .package-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(124,58,237,.25);
-    }
-
-    .service-card .icon-wrap {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      background: linear-gradient(135deg, rgba(34,211,238,.12), rgba(124,58,237,.18));
-      border: 1px solid rgba(255,255,255,.08);
-      margin-bottom: 16px;
-    }
-
-    .package-card.popular {
-      border-color: rgba(124,58,237,.30);
-      background: linear-gradient(180deg, rgba(124,58,237,.10), rgba(255,255,255,.02));
-      position: relative;
-    }
-
-    .package-card.popular::after {
-      content: "🔥 Популярное";
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: linear-gradient(135deg, var(--accent1), #4f46e5);
-      color: #fff;
-      padding: 4px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    /* ─── Калькулятор ────────────────────────────────────────── */
-    .calc-card {
-      padding: 28px;
-      border-radius: var(--radius);
-      background: var(--card);
-      border: 1px solid var(--border);
-    }
-
-    .calc-result {
-      position: sticky;
-      top: 96px;
-      background: linear-gradient(180deg, rgba(124,58,237,.10), rgba(255,255,255,.02));
-    }
-
-    .field { margin-bottom: 20px; }
-
-    .field label {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      color: #dce2ff;
-      margin-bottom: 8px;
-    }
-
-    .field input,
-    .field select {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: rgba(255,255,255,.04);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font: inherit;
-      font-size: 15px;
-      outline: none;
-      transition: border-color .2s ease, box-shadow .2s ease;
-    }
-
-    .field input:focus,
-    .field select:focus {
-      border-color: rgba(124,58,237,.5);
-      box-shadow: 0 0 0 3px rgba(124,58,237,.12);
-    }
-
-    .field input::placeholder {
-      color: #5a6380;
-    }
-
-    .checks-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .check-item {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(255,255,255,.03);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 14px;
-      cursor: pointer;
-      transition: border-color .2s ease, background .2s ease;
-    }
-
-    .check-item:has(input:checked) {
-      border-color: rgba(124,58,237,.3);
-      background: rgba(124,58,237,.08);
-    }
-
-    .check-item input { margin-top: 3px; accent-color: var(--accent1); }
-
-    .price-number {
-      font-size: 48px;
-      font-weight: 900;
-      letter-spacing: -.05em;
-      line-height: 1;
-      margin: 8px 0;
-    }
-
-    .metric-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 12px 0;
-      border-top: 1px solid rgba(255,255,255,.06);
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .metric-row strong { color: var(--text); }
-
-    /* ─── Шаги процесса ──────────────────────────────────────── */
-    .step-card {
-      padding: 24px;
-      border-radius: var(--radius);
-      background: var(--card);
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .step-num {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--accent2), var(--accent1));
-      color: #fff;
-      font-weight: 800;
-      font-size: 18px;
-      margin: 0 auto 16px;
-    }
-
-    /* ─── FAQ ────────────────────────────────────────────────── */
-    .faq-item {
-      border-radius: 16px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-
-    .faq-item summary {
-      padding: 18px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    .faq-item summary::-webkit-details-marker { display: none; }
-
-    .faq-item summary::after {
-      content: "+";
-      font-size: 22px;
-      color: var(--muted);
-      transition: transform .3s ease;
-    }
-
-    .faq-item[open] summary::after {
-      transform: rotate(45deg);
-    }
-
-    .faq-item .answer {
-      padding: 0 22px 18px;
-      color: var(--muted);
-    }
-
-    /* ─── Форма в CTA ────────────────────────────────────────── */
-    .cta-form input,
-    .cta-form textarea {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(255,255,255,.04);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font: inherit;
-      font-size: 15px;
-      outline: none;
-      transition: border-color .2s ease;
-    }
-
-    .cta-form input:focus,
-    .cta-form textarea:focus {
-      border-color: rgba(34,211,238,.4);
-    }
-
-    .cta-form input::placeholder,
-    .cta-form textarea::placeholder { color: #5a6380; }
-
-    .cta-form textarea { resize: vertical; min-height: 90px; }
-
-    /* ─── Уведомление (toast) ────────────────────────────────── */
-    .toast {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      z-index: 9999;
-      padding: 16px 24px;
-      border-radius: 16px;
-      font-weight: 600;
-      font-size: 15px;
-      backdrop-filter: blur(20px);
-      transform: translateY(calc(100% + 60px));
-      opacity: 0;
-      transition: transform .4s ease, opacity .4s ease;
-      max-width: 380px;
-    }
-
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    .toast-success {
-      background: rgba(16,185,129,.15);
-      border: 1px solid rgba(16,185,129,.25);
-      color: #a7f3d0;
-    }
-
-    .toast-error {
-      background: rgba(239,68,68,.15);
-      border: 1px solid rgba(239,68,68,.25);
-      color: #fca5a5;
-    }
-
-    /* ─── Анимация появления ─────────────────────────────────── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ─── Футер ──────────────────────────────────────────────── */
-    .footer {
-      padding: 40px 0;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 14px;
-      margin-top: 60px;
-    }
-
-    /* ─── Адаптация ──────────────────────────────────────────── */
-    @media (max-width: 1024px) {
-      .nav-links { display: none; }
-      .hero-grid,
-      .calc-grid,
-      .steps-grid,
-      .portfolio-grid,
-      .testimonials-grid,
-      .trust-grid,
-      .services-grid,
-      .packages-grid { grid-template-columns: 1fr 1fr !important; }
-      .hero-visual { min-height: auto; }
-    }
-
-    @media (max-width: 640px) {
-      .section { padding: 60px 0; }
-      .hero-grid,
-      .calc-grid,
-      .steps-grid,
-      .portfolio-grid,
-      .testimonials-grid,
-      .trust-grid,
-      .services-grid,
-      .packages-grid { grid-template-columns: 1fr !important; }
-      .checks-grid { grid-template-columns: 1fr; }
-      .price-number { font-size: 36px; }
-      .toast { left: 20px; right: 20px; max-width: none; }
-      .calc-result { position: static; }
-    }
-  </style>
 </head>
-
 <body>
 
   <!-- ═══════════════════════════════════════════════════════════
@@ -544,7 +22,7 @@
        ═══════════════════════════════════════════════════════════ -->
   <header class="fixed top-0 left-0 right-0 z-50"
           style="background: rgba(8,12,26,.75); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,.06);">
-    <div class="max-w-7xl mx-auto px-4 lg:px-8 flex items-center justify-between" style="min-height: 72px;">
+    <div class="container flex items-center justify-between" style="min-height: 72px;">
       <!-- Лого -->
       <a href="#" class="flex items-center gap-3 font-extrabold tracking-tight no-underline" style="color: var(--text);">
         <div style="width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--accent2),var(--accent1));box-shadow:0 8px 20px rgba(34,211,238,.15);position:relative;">
@@ -567,8 +45,8 @@
 
       <!-- Действия -->
       <div class="flex items-center gap-3">
-        <a href="tel:+79990000000" class="btn btn-secondary text-sm !py-2 !px-4">+7 (999) 000-00-00</a>
-        <a href="#order" class="btn btn-primary text-sm !py-2 !px-5">Оставить заявку</a>
+        <a href="tel:+79990000000" class="btn btn-sm btn-secondary">+7 (999) 000-00-00</a>
+        <a href="#order" class="btn btn-sm btn-primary">Оставить заявку</a>
       </div>
     </div>
   </header>
@@ -578,9 +56,9 @@
     <!-- ═══════════════════════════════════════════════════════════
          ГЕРОЙ
          ═══════════════════════════════════════════════════════════ -->
-    <section class="section" style="padding-top: 140px;">
-      <div class="max-w-7xl mx-auto px-4 lg:px-8">
-        <div class="hero-grid" style="display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:start;">
+    <section class="section hero-section">
+      <div class="container">
+        <div class="hero-grid">
 
           <!-- Текст -->
           <div class="reveal" style="padding-top:12px;">
@@ -619,8 +97,7 @@
           </div>
 
           <!-- Dashboard-виджет -->
-          <div class="glass reveal" style="padding:22px;overflow:hidden;position:relative;min-height:480px;"
-               style="animation-delay:.15s;">
+          <div class="glass reveal" style="padding:22px;overflow:hidden;position:relative;min-height:480px;">
             <div style="position:absolute;top:-80px;right:-80px;width:240px;height:240px;border-radius:50%;
                         background:radial-gradient(circle,rgba(34,211,238,.12),transparent 60%);pointer-events:none;"></div>
 
@@ -687,19 +164,19 @@
          УСЛУГИ
          ═══════════════════════════════════════════════════════════ -->
     <section class="section" id="services">
-      <div class="max-w-7xl mx-auto px-4 lg:px-8">
+      <div class="container">
         <div class="reveal">
           <div class="section-label"><span class="pill">Что мы делаем</span></div>
           <h2 class="section-title">Всё для вашего комфорта</h2>
           <p class="section-sub">Соберите пакет под свою задачу: от простого света до полной автоматизации дома.</p>
         </div>
 
-        <div class="services-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+        <div class="services-grid">
           <article class="service-card reveal">
             <div class="icon-wrap">💡</div>
             <h3 style="font-size:20px;margin:0 0 8px;">Освещение и сцены</h3>
             <p style="color:var(--muted);margin:0 0 14px;font-size:15px;">Автоматический свет, готовые и пользовательские сценарии под любой момент.</p>
-            <ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px;">
+            <ul class="list-none p-0 my-0" style="display:grid;gap:8px;">
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Диммирование и группировка</li>
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Сцены: «Кино», «Утро», «Ночь»</li>
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Управление с телефона и голосом</li>
@@ -709,7 +186,7 @@
             <div class="icon-wrap">🌡️</div>
             <h3 style="font-size:20px;margin:0 0 8px;">Климат и экономия</h3>
             <p style="color:var(--muted);margin:0 0 14px;font-size:15px;">Комфортная температура, управление кондиционерами и снижение счетов.</p>
-            <ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px;">
+            <ul class="list-none p-0 my-0" style="display:grid;gap:8px;">
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Термостаты и климат-контроль</li>
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Управление кондиционерами</li>
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Оптимизация энергопотребления</li>
@@ -719,7 +196,7 @@
             <div class="icon-wrap">🛡️</div>
             <h3 style="font-size:20px;margin:0 0 8px;">Безопасность</h3>
             <p style="color:var(--muted);margin:0 0 14px;font-size:15px;">Контроль доступа, датчики и уведомления — дом под защитой 24/7.</p>
-            <ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px;">
+            <ul class="list-none p-0 my-0" style="display:grid;gap:8px;">
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Датчики движения и открытия</li>
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Сценарий «Ушёл из дома»</li>
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Push-уведомления на телефон</li>
@@ -733,23 +210,23 @@
          КАЛЬКУЛЯТОР + ЗАЯВКА
          ═══════════════════════════════════════════════════════════ -->
     <section class="section" id="calculator">
-      <div class="max-w-7xl mx-auto px-4 lg:px-8">
+      <div class="container">
         <div class="reveal">
           <div class="section-label"><span class="pill">🧮 Калькулятор</span></div>
           <h2 class="section-title">Рассчитайте стоимость за 1 минуту</h2>
           <p class="section-sub">Заполните параметры — цена обновится автоматически. После расчёта отправьте заявку — мы свяжемся с вами.</p>
         </div>
 
-        <div class="calc-grid" style="display:grid;grid-template-columns:1fr .9fr;gap:24px;align-items:start;">
+        <div class="calc-grid">
           <!-- Форма -->
           <div class="calc-card reveal">
             <form id="calcForm">
-              <div class="field">
+              <div class="field-group">
                 <label for="area">Площадь объекта, м²</label>
                 <input id="area" type="number" min="20" max="999" value="80" required />
               </div>
 
-              <div class="field">
+              <div class="field-group">
                 <label for="package">Пакет</label>
                 <select id="package">
                   <option value="45000">Базовый — 45 000 ₽</option>
@@ -758,7 +235,7 @@
                 </select>
               </div>
 
-              <div class="field">
+              <div class="field-group">
                 <label>Что добавить в проект?</label>
                 <div class="checks-grid">
                   <label class="check-item"><input type="checkbox" value="15000" checked /> Освещение и сцены</label>
@@ -774,21 +251,21 @@
 
               <p style="font-weight:700;margin:0 0 16px;">Контактные данные</p>
 
-              <div class="field">
+              <div class="field-group">
                 <label for="calcName">Ваше имя</label>
                 <input id="calcName" type="text" placeholder="Анна" required />
               </div>
 
-              <div class="field">
+              <div class="field-group">
                 <label for="calcPhone">Телефон</label>
                 <input id="calcPhone" type="tel" placeholder="+7 (999) 123-45-67" required />
               </div>
 
-              <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;">
+              <button type="submit" class="btn btn-primary w-full" style="margin-top:8px;">
                 Отправить заявку
               </button>
 
-              <p style="font-size:13px;color:var(--muted);margin-top:12px;text-align:center;">
+              <p class="text-sm" style="color:var(--muted);margin-top:12px;text-align:center;">
                 Нажимая кнопку, вы соглашаетесь с обработкой персональных данных
               </p>
             </form>
@@ -836,14 +313,14 @@
          КАК МЫ РАБОТАЕМ
          ═══════════════════════════════════════════════════════════ -->
     <section class="section" id="process">
-      <div class="max-w-7xl mx-auto px-4 lg:px-8">
+      <div class="container">
         <div class="reveal">
           <div class="section-label"><span class="pill">Процесс</span></div>
           <h2 class="section-title">Как мы работаем</h2>
           <p class="section-sub">Прозрачный процесс без сюрпризов: от заявки до обучения.</p>
         </div>
 
-        <div class="steps-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+        <div class="steps-grid">
           <div class="step-card reveal">
             <div class="step-num">1</div>
             <h3 style="font-size:18px;margin:0 0 8px;">Заявка</h3>
@@ -872,25 +349,25 @@
          ПАКЕТЫ
          ═══════════════════════════════════════════════════════════ -->
     <section class="section">
-      <div class="max-w-7xl mx-auto px-4 lg:px-8">
+      <div class="container">
         <div class="reveal">
           <div class="section-label"><span class="pill">💰 Цены</span></div>
           <h2 class="section-title">Пакеты под любой бюджет</h2>
           <p class="section-sub">Начните с малого и расширяйте систему по мере необходимости.</p>
         </div>
 
-        <div class="packages-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+        <div class="packages-grid">
           <article class="package-card reveal">
             <span class="pill" style="margin-bottom:12px;">Старт</span>
             <h3 style="font-size:24px;margin:0 0 6px;">Базовый</h3>
             <p style="color:var(--muted);font-size:14px;margin:0 0 16px;">Для небольшой квартиры: свет, безопасность, управление с телефона.</p>
             <div style="font-size:36px;font-weight:900;letter-spacing:-.04em;">45 000 ₽</div>
-            <ul style="list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:8px;">
+            <ul class="list-none p-0 my-0" style="display:grid;gap:8px;margin:16px 0 20px;">
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Свет и сцены</li>
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Базовые датчики</li>
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Приложение на телефон</li>
             </ul>
-            <a href="#order" class="btn btn-secondary" style="width:100%;">Выбрать</a>
+            <a href="#order" class="btn btn-secondary w-full">Выбрать</a>
           </article>
 
           <article class="package-card popular reveal">
@@ -898,12 +375,12 @@
             <h3 style="font-size:24px;margin:0 0 6px;">Стандарт</h3>
             <p style="color:var(--muted);font-size:14px;margin:0 0 16px;">Баланс комфорта и цены: свет, климат, безопасность и готовые сценарии.</p>
             <div style="font-size:36px;font-weight:900;letter-spacing:-.04em;">90 000 ₽</div>
-            <ul style="list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:8px;">
+            <ul class="list-none p-0 my-0" style="display:grid;gap:8px;margin:16px 0 20px;">
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Свет, климат, охрана</li>
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Сценарии «Утро / Ночь / Ушёл»</li>
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Обучение семьи</li>
             </ul>
-            <a href="#order" class="btn btn-primary" style="width:100%;">Выбрать</a>
+            <a href="#order" class="btn btn-primary w-full">Выбрать</a>
           </article>
 
           <article class="package-card reveal">
@@ -911,12 +388,12 @@
             <h3 style="font-size:24px;margin:0 0 6px;">Премиум</h3>
             <p style="color:var(--muted);font-size:14px;margin:0 0 16px;">Полная автоматизация: сценарии, шторы, мультирум, голосовое управление.</p>
             <div style="font-size:36px;font-weight:900;letter-spacing:-.04em;">160 000 ₽</div>
-            <ul style="list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:8px;">
+            <ul class="list-none p-0 my-0" style="display:grid;gap:8px;margin:16px 0 20px;">
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Расширенная автоматизация</li>
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Шторы, аудио, мультирум</li>
               <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Персональные сценарии</li>
             </ul>
-            <a href="#order" class="btn btn-secondary" style="width:100%;">Выбрать</a>
+            <a href="#order" class="btn btn-secondary w-full">Выбрать</a>
           </article>
         </div>
       </div>
@@ -926,14 +403,14 @@
          ПОРТФОЛИО
          ═══════════════════════════════════════════════════════════ -->
     <section class="section" id="portfolio">
-      <div class="max-w-7xl mx-auto px-4 lg:px-8">
+      <div class="container">
         <div class="reveal">
           <div class="section-label"><span class="pill">Наши работы</span></div>
           <h2 class="section-title">Примеры объектов</h2>
           <p class="section-sub">Реальные проекты, которыми мы гордимся.</p>
         </div>
 
-        <div class="portfolio-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+        <div class="portfolio-grid">
           <article class="glass reveal" style="overflow:hidden;">
             <div style="height:180px;background:radial-gradient(circle at 25% 30%,rgba(34,211,238,.25),transparent 28%),
                                               radial-gradient(circle at 75% 20%,rgba(124,58,237,.22),transparent 25%),
@@ -972,14 +449,14 @@
          ОТЗЫВЫ
          ═══════════════════════════════════════════════════════════ -->
     <section class="section">
-      <div class="max-w-7xl mx-auto px-4 lg:px-8">
+      <div class="container">
         <div class="reveal">
           <div class="section-label"><span class="pill">⭐ Отзывы</span></div>
           <h2 class="section-title">Что говорят клиенты</h2>
           <p class="section-sub">Реальные люди, реальные проекты — никаких постановок.</p>
         </div>
 
-        <div class="testimonials-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+        <div class="testimonials-grid">
           <article class="glass reveal" style="padding:22px;">
             <div style="color:#fbbf24;letter-spacing:2px;margin-bottom:10px;">★★★★★</div>
             <p style="color:var(--muted);margin:0 0 16px;font-size:15px;">«Сделали всё аккуратно, без пыли и шума. Свет и климат работают идеально. Спасибо!»</p>
@@ -1006,7 +483,7 @@
          FAQ
          ═══════════════════════════════════════════════════════════ -->
     <section class="section" id="faq">
-      <div class="max-w-7xl mx-auto px-4 lg:px-8">
+      <div class="container">
         <div class="reveal">
           <div class="section-label"><span class="pill">❓ FAQ</span></div>
           <h2 class="section-title">Частые вопросы</h2>
@@ -1049,16 +526,12 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════
-         CTA / ФОРМА ЗАЯВКИ
+         CTA
          ═══════════════════════════════════════════════════════════ -->
     <section class="section" id="order">
-      <div class="max-w-7xl mx-auto px-4 lg:px-8">
-        <div class="reveal" style="border-radius:28px;padding:36px 40px;background:
-          radial-gradient(circle at 15% 20%,rgba(34,211,238,.15),transparent 30%),
-          radial-gradient(circle at 85% 15%,rgba(124,58,237,.18),transparent 25%),
-          linear-gradient(180deg,rgba(20,28,51,.95),rgba(12,18,34,.95));
-          border:1px solid var(--border);box-shadow:var(--shadow);">
-          <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;">
+      <div class="container">
+        <div class="reveal cta-block">
+          <div class="cta-inner">
             <div>
               <h2 class="section-title" style="margin-bottom:12px;">
                 Получите расчёт и проект<br />
@@ -1075,14 +548,14 @@
               </div>
             </div>
 
-            <form id="orderForm" class="cta-form" style="display:grid;gap:14px;">
+            <form id="orderForm" class="cta-form">
               <input type="text" name="name" placeholder="Ваше имя" required />
               <input type="tel" name="phone" placeholder="+7 (999) 123-45-67" required />
               <textarea name="message" placeholder="Дополнительная информация (необязательно)"></textarea>
-              <button type="submit" class="btn btn-primary" style="width:100%;">
+              <button type="submit" class="btn btn-primary w-full">
                 Отправить заявку
               </button>
-              <p style="font-size:12px;color:var(--muted);text-align:center;margin:0;">
+              <p class="text-sm" style="color:var(--muted);text-align:center;margin:0;">
                 Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных
               </p>
             </form>
@@ -1097,22 +570,17 @@
        ФУТЕР
        ═══════════════════════════════════════════════════════════ -->
   <footer class="footer">
-    <div class="max-w-7xl mx-auto px-4 lg:px-8 flex items-center justify-between gap-4 flex-wrap">
+    <div class="container flex items-center justify-between gap-4 flex-wrap">
       <div>© 2026 SmartNest. Умный дом под ключ.</div>
       <div style="color:var(--muted);">Работаем с квартирами, домами и коммерческими объектами</div>
     </div>
   </footer>
 
-  <!-- ═══════════════════════════════════════════════════════════
-       TOAST (уведомление)
-       ═══════════════════════════════════════════════════════════ -->
+  <!-- TOAST -->
   <div class="toast" id="toast"></div>
 
-  <!-- ═══════════════════════════════════════════════════════════
-       JAVASCRIPT
-       ═══════════════════════════════════════════════════════════ -->
+  <!-- JAVASCRIPT -->
   <script>
-    // ─── Калькулятор ─────────────────────────────────────────
     const areaInput = document.getElementById('area');
     const packageSelect = document.getElementById('package');
     const checkboxes = [...document.querySelectorAll('.check-item input[type="checkbox"]')];
@@ -1121,11 +589,7 @@
     const displayArea = document.getElementById('displayArea');
     const displayOptions = document.getElementById('displayOptions');
 
-    const packageNames = {
-      45000: 'Базовый',
-      90000: 'Стандарт',
-      160000: 'Премиум'
-    };
+    const packageNames = { 45000: 'Базовый', 90000: 'Стандарт', 160000: 'Премиум' };
 
     function formatRub(n) {
       return new Intl.NumberFormat('ru-RU').format(Math.round(n)) + ' ₽';
@@ -1144,7 +608,6 @@
       displayArea.textContent = area + ' м²';
       displayOptions.textContent = optionsCount;
 
-      // Сохраняем в data-атрибуты формы для отправки
       document.getElementById('calcForm').dataset.total = total;
       document.getElementById('calcForm').dataset.optionsList = checkboxes
         .filter(c => c.checked)
@@ -1158,7 +621,6 @@
     });
     updateCalculator();
 
-    // ─── Отправка форм ───────────────────────────────────────
     function showToast(message, type) {
       const toast = document.getElementById('toast');
       toast.textContent = message;
@@ -1198,7 +660,6 @@
       }
     }
 
-    // Форма в калькуляторе
     document.getElementById('calcForm').addEventListener('submit', function(e) {
       e.preventDefault();
       submitForm('calcForm', (form) => ({
@@ -1212,7 +673,6 @@
       }));
     });
 
-    // Форма в CTA
     document.getElementById('orderForm').addEventListener('submit', function(e) {
       e.preventDefault();
       submitForm('orderForm', (form) => {
@@ -1226,7 +686,6 @@
       });
     });
 
-    // ─── Анимация появления (scroll reveal) ─────────────────
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -1237,7 +696,6 @@
 
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    // ─── Плавная прокрутка для якорных ссылок ──────────────
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         const target = document.querySelector(this.getAttribute('href'));
