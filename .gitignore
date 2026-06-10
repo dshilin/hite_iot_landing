@@ -5,3 +5,4 @@ venv/
 .venv/
 service-account.json
 orders.json
+.gigacode/

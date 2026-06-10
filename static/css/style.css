@@ -911,6 +911,16 @@ img { max-width: 100%; }
 }
 
 /* ═══════════════════════════════════════════════════════════════
+   GENERATOR
+   ═══════════════════════════════════════════════════════════════ */
+.gen-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ═══════════════════════════════════════════════════════════════
    RESPONSIVE
    ═══════════════════════════════════════════════════════════════ */
 @media (max-width: 1024px) {
@@ -924,7 +934,8 @@ img { max-width: 100%; }
   .services-grid,
   .packages-grid,
   .blog-grid,
-  .authors-grid { grid-template-columns: 1fr 1fr !important; }
+  .authors-grid,
+  .gen-grid { grid-template-columns: 1fr 1fr !important; }
 
   .hero-visual { min-height: auto; }
 
@@ -942,7 +953,8 @@ img { max-width: 100%; }
   .services-grid,
   .packages-grid,
   .blog-grid,
-  .authors-grid { grid-template-columns: 1fr !important; }
+  .authors-grid,
+  .gen-grid { grid-template-columns: 1fr !important; }
 
   .checks-grid { grid-template-columns: 1fr; }
   .price-number { font-size: 36px; }

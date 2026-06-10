@@ -3,707 +3,228 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Умный дом под ключ — SmartNest</title>
-  <meta name="description" content="Проектируем и устанавливаем умный дом: свет, климат, безопасность, шторы, сцены. Получите расчёт за 1 минуту." />
+  <title>Генератор постов — SmartNest Блог</title>
+  <meta name="description" content="Сгенерируйте пост для блога SmartNest в стиле одного из авторов с помощью нейросети." />
 
-  <!-- Preload критического CSS -->
   <link rel="preload" href="/static/css/style.css" as="style" />
   <link rel="stylesheet" href="/static/css/style.css" />
-
-  <!-- Preconnect для Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 </head>
 <body>
 
-  <!-- ═══════════════════════════════════════════════════════════
+  <!-- ═══════════════════════════════════════════════════════════════
        ХЕДЕР
-       ═══════════════════════════════════════════════════════════ -->
+       ═══════════════════════════════════════════════════════════════ -->
   <header class="fixed top-0 left-0 right-0 z-50"
           style="background: rgba(8,12,26,.75); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,.06);">
     <div class="container flex items-center justify-between" style="min-height: 72px;">
-      <!-- Лого -->
-      <a href="#" class="flex items-center gap-3 font-extrabold tracking-tight no-underline" style="color: var(--text);">
+      <div class="flex items-center gap-3 font-extrabold tracking-tight" style="color: var(--text);">
         <div style="width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--accent2),var(--accent1));box-shadow:0 8px 20px rgba(34,211,238,.15);position:relative;">
           <div style="position:absolute;inset:9px;border:2px solid rgba(255,255,255,.6);border-radius:8px;"></div>
         </div>
         <div>
-          SmartNest
-          <div style="font-size:12px;color:var(--muted);font-weight:500;">Умный дом под ключ</div>
+          SmartNest Blog
+          <div style="font-size:12px;color:var(--muted);font-weight:500;">Генератор постов</div>
         </div>
-      </a>
+      </div>
 
-      <!-- Навигация (десктоп) -->
-      <nav class="nav-links flex items-center gap-6 text-sm" style="color:var(--muted);">
-        <a href="#services" style="text-decoration:none;transition:color .2s;">Услуги</a>
-        <a href="#calculator" style="text-decoration:none;transition:color .2s;">Калькулятор</a>
-        <a href="#process" style="text-decoration:none;transition:color .2s;">Как мы работаем</a>
-        <a href="#portfolio" style="text-decoration:none;transition:color .2s;">Проекты</a>
-        <a href="#faq" style="text-decoration:none;transition:color .2s;">FAQ</a>
-        <a href="/blog" style="text-decoration:none;transition:color .2s;">Блог</a>
-      </nav>
-
-      <!-- Действия -->
       <div class="flex items-center gap-3">
-        <a href="tel:+79990000000" class="btn btn-sm btn-secondary">+7 (999) 000-00-00</a>
-        <a href="#order" class="btn btn-sm btn-primary">Оставить заявку</a>
+        <span class="pill">🤖 GPT-4o</span>
       </div>
     </div>
   </header>
 
   <main>
 
-    <!-- ═══════════════════════════════════════════════════════════
+    <!-- ═══════════════════════════════════════════════════════════════
          ГЕРОЙ
-         ═══════════════════════════════════════════════════════════ -->
-    <section class="section hero-section">
-      <div class="container">
-        <div class="hero-grid">
-
-          <!-- Текст -->
-          <div class="reveal" style="padding-top:12px;">
-            <div class="hero-badge">
-              <span class="dot"></span>
-              Работаем по Москве и МО
-            </div>
-
-            <h1 class="section-title" style="margin-bottom:20px;">
-              Умный дом,<br />
-              который <span style="background:linear-gradient(135deg,var(--accent2),var(--accent1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">упрощает жизнь</span>
-            </h1>
-
-            <p style="font-size:18px;color:var(--muted);max-width:56ch;margin:0 0 28px;line-height:1.7;">
-              Проектируем и устанавливаем систему под вашу квартиру или дом:
-              свет, климат, безопасность, шторы, голосовое управление и сценарии
-              в одном приложении.
-            </p>
-
-            <div class="flex flex-wrap gap-3 mb-6">
-              <a href="#calculator" class="btn btn-primary">Рассчитать стоимость</a>
-              <a href="#order" class="btn btn-secondary">Записаться на консультацию</a>
-            </div>
-
-            <div class="flex flex-wrap gap-3 mb-6">
-              <span class="pill">Под ключ за 1–3 дня</span>
-              <span class="pill">Гарантия 24 месяца</span>
-              <span class="pill">Без пыли и шума</span>
-            </div>
-
-            <div style="display:flex;gap:32px;flex-wrap:wrap;padding-top:8px;">
-              <div class="hero-stat"><strong>250+</strong><span>объектов</span></div>
-              <div class="hero-stat"><strong>4.9</strong><span>средняя оценка</span></div>
-              <div class="hero-stat"><strong>1–3</strong><span>дня монтаж</span></div>
-            </div>
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="section" style="padding-top:140px;padding-bottom:40px;">
+      <div class="container" style="max-width:840px;">
+        <div class="reveal visible" style="text-align:center;">
+          <div class="section-label" style="justify-content:center;">
+            <span class="pill">📝 Генератор постов</span>
           </div>
-
-          <!-- Dashboard-виджет -->
-          <div class="glass reveal" style="padding:22px;overflow:hidden;position:relative;min-height:480px;">
-            <div style="position:absolute;top:-80px;right:-80px;width:240px;height:240px;border-radius:50%;
-                        background:radial-gradient(circle,rgba(34,211,238,.12),transparent 60%);pointer-events:none;"></div>
-
-            <div class="flex items-center justify-between mb-5">
-              <span style="font-size:14px;color:var(--muted);font-weight:600;">Панель управления</span>
-              <span class="pill" style="background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.15);color:#a7f3d0;">
-                <span style="width:7px;height:7px;border-radius:50%;background:var(--accent3);display:inline-block;"></span>
-                Система активна
-              </span>
-            </div>
-
-            <!-- Схема дома -->
-            <div style="height:160px;border-radius:18px;margin-bottom:16px;
-                        background:radial-gradient(circle at 25% 30%,rgba(34,211,238,.25),transparent 28%),
-                                    radial-gradient(circle at 70% 20%,rgba(124,58,237,.20),transparent 25%),
-                                    linear-gradient(135deg,#1a2140,#0e1428);
-                        border:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden;">
-              <div style="position:absolute;top:14px;left:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);font-size:12px;">💡 Свет: Кино</div>
-              <div style="position:absolute;top:14px;right:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);font-size:12px;">🛡️ Охрана: Вкл</div>
-              <div style="position:absolute;bottom:14px;left:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);font-size:12px;">🌡️ 22°C</div>
-              <div style="position:absolute;bottom:14px;right:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);font-size:12px;">🔒 Закрыто</div>
-            </div>
-
-            <!-- Карточки метрик -->
-            <div class="dash-grid mb-4">
-              <div class="glass" style="padding:14px;">
-                <div style="font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px;">Комнат под контролем</div>
-                <div style="font-size:24px;font-weight:900;letter-spacing:-.03em;">12</div>
-              </div>
-              <div class="glass" style="padding:14px;">
-                <div style="font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px;">Сценариев</div>
-                <div style="font-size:24px;font-weight:900;letter-spacing:-.03em;">8</div>
-              </div>
-            </div>
-
-            <!-- Сцены -->
-            <div class="dash-grid">
-              <div class="scene-item">
-                <div class="flex items-center justify-between gap-2">
-                  <span style="font-weight:700;font-size:14px;">Ушёл из дома</span>
-                  <span style="width:42px;height:24px;border-radius:999px;background:rgba(124,58,237,.3);position:relative;flex:none;">
-                    <span style="position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;"></span>
-                  </span>
-                </div>
-                <div class="bar"><div class="bar-fill" style="width:92%"></div></div>
-              </div>
-              <div class="scene-item">
-                <div class="flex items-center justify-between gap-2">
-                  <span style="font-weight:700;font-size:14px;">Ночной режим</span>
-                  <span style="width:42px;height:24px;border-radius:999px;background:rgba(34,211,238,.2);position:relative;flex:none;">
-                    <span style="position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;"></span>
-                  </span>
-                </div>
-                <div class="bar"><div class="bar-fill" style="width:68%"></div></div>
-              </div>
-            </div>
-          </div>
-
+          <h1 class="section-title">Пост для блога об умном доме</h1>
+          <p class="section-sub" style="margin-inline:auto;">
+            Нейросеть напишет пост в стиле одного из авторов SmartNest.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════════
-         УСЛУГИ
-         ═══════════════════════════════════════════════════════════ -->
-    <section class="section" id="services">
-      <div class="container">
-        <div class="reveal">
-          <div class="section-label"><span class="pill">Что мы делаем</span></div>
-          <h2 class="section-title">Всё для вашего комфорта</h2>
-          <p class="section-sub">Соберите пакет под свою задачу: от простого света до полной автоматизации дома.</p>
-        </div>
+    <!-- ═══════════════════════════════════════════════════════════════
+         ФОРМА ГЕНЕРАЦИИ
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="section" style="padding-top:0;">
+      <div class="container" style="max-width:840px;">
+        <div class="gen-grid">
 
-        <div class="services-grid">
-          <article class="service-card reveal">
-            <div class="icon-wrap">💡</div>
-            <h3 style="font-size:20px;margin:0 0 8px;">Освещение и сцены</h3>
-            <p style="color:var(--muted);margin:0 0 14px;font-size:15px;">Автоматический свет, готовые и пользовательские сценарии под любой момент.</p>
-            <ul class="list-none p-0 my-0" style="display:grid;gap:8px;">
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Диммирование и группировка</li>
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Сцены: «Кино», «Утро», «Ночь»</li>
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Управление с телефона и голосом</li>
-            </ul>
-          </article>
-          <article class="service-card reveal">
-            <div class="icon-wrap">🌡️</div>
-            <h3 style="font-size:20px;margin:0 0 8px;">Климат и экономия</h3>
-            <p style="color:var(--muted);margin:0 0 14px;font-size:15px;">Комфортная температура, управление кондиционерами и снижение счетов.</p>
-            <ul class="list-none p-0 my-0" style="display:grid;gap:8px;">
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Термостаты и климат-контроль</li>
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Управление кондиционерами</li>
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Оптимизация энергопотребления</li>
-            </ul>
-          </article>
-          <article class="service-card reveal">
-            <div class="icon-wrap">🛡️</div>
-            <h3 style="font-size:20px;margin:0 0 8px;">Безопасность</h3>
-            <p style="color:var(--muted);margin:0 0 14px;font-size:15px;">Контроль доступа, датчики и уведомления — дом под защитой 24/7.</p>
-            <ul class="list-none p-0 my-0" style="display:grid;gap:8px;">
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Датчики движения и открытия</li>
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Сценарий «Ушёл из дома»</li>
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Push-уведомления на телефон</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
+          <!-- Колонка: форма -->
+          <div class="glass" style="padding:28px;">
+            <form id="generateForm">
 
-    <!-- ═══════════════════════════════════════════════════════════
-         КАЛЬКУЛЯТОР + ЗАЯВКА
-         ═══════════════════════════════════════════════════════════ -->
-    <section class="section" id="calculator">
-      <div class="container">
-        <div class="reveal">
-          <div class="section-label"><span class="pill">🧮 Калькулятор</span></div>
-          <h2 class="section-title">Рассчитайте стоимость за 1 минуту</h2>
-          <p class="section-sub">Заполните параметры — цена обновится автоматически. После расчёта отправьте заявку — мы свяжемся с вами.</p>
-        </div>
-
-        <div class="calc-grid">
-          <!-- Форма -->
-          <div class="calc-card reveal">
-            <form id="calcForm">
+              <!-- Тема поста -->
               <div class="field-group">
-                <label for="area">Площадь объекта, м²</label>
-                <input id="area" type="number" min="20" max="999" value="80" required />
+                <label for="topic">Тема поста</label>
+                <input id="topic" type="text" placeholder="Например: Беспроводное освещение в квартире" />
               </div>
 
+              <!-- Основная мысль -->
               <div class="field-group">
-                <label for="package">Пакет</label>
-                <select id="package">
-                  <option value="45000">Базовый — 45 000 ₽</option>
-                  <option value="90000" selected>Стандарт — 90 000 ₽</option>
-                  <option value="160000">Премиум — 160 000 ₽</option>
+                <label for="idea" style="display:flex;gap:4px;">
+                  Основная мысль <span style="color:#f87171;">*</span>
+                </label>
+                <textarea id="idea" rows="3" placeholder="Коротко сформулируйте главную идею" required></textarea>
+              </div>
+
+              <!-- Автор -->
+              <div class="field-group">
+                <label for="author">Автор</label>
+                <select id="author">
+                  {% for key, a in authors.items() %}
+                  <option value="{{ key }}">{{ a.name }} — {{ a.role }}</option>
+                  {% endfor %}
                 </select>
               </div>
 
+              <!-- Настроение -->
               <div class="field-group">
-                <label>Что добавить в проект?</label>
-                <div class="checks-grid">
-                  <label class="check-item"><input type="checkbox" value="15000" checked /> Освещение и сцены</label>
-                  <label class="check-item"><input type="checkbox" value="18000" checked /> Климат-контроль</label>
-                  <label class="check-item"><input type="checkbox" value="22000" checked /> Безопасность</label>
-                  <label class="check-item"><input type="checkbox" value="14000" /> Шторы / жалюзи</label>
-                  <label class="check-item"><input type="checkbox" value="20000" /> Мультирум / аудио</label>
-                  <label class="check-item"><input type="checkbox" value="12000" /> Голосовое управление</label>
-                </div>
-              </div>
-
-              <hr style="border:none;border-top:1px solid var(--border);margin:24px 0;" />
-
-              <p style="font-weight:700;margin:0 0 16px;">Контактные данные</p>
-
-              <div class="field-group">
-                <label for="calcName">Ваше имя</label>
-                <input id="calcName" type="text" placeholder="Анна" required />
-              </div>
-
-              <div class="field-group">
-                <label for="calcPhone">Телефон</label>
-                <input id="calcPhone" type="tel" placeholder="+7 (999) 123-45-67" required />
+                <label for="mood">Настроение поста</label>
+                <select id="mood">
+                  {% for key, label in moods.items() %}
+                  <option value="{{ key }}">{{ label }}</option>
+                  {% endfor %}
+                </select>
               </div>
 
               <button type="submit" class="btn btn-primary w-full" style="margin-top:8px;">
-                Отправить заявку
+                🪄 Сформировать пост
               </button>
-
-              <p class="text-sm" style="color:var(--muted);margin-top:12px;text-align:center;">
-                Нажимая кнопку, вы соглашаетесь с обработкой персональных данных
-              </p>
             </form>
           </div>
 
-          <!-- Результат -->
-          <div class="calc-card calc-result reveal">
-            <span class="pill" style="margin-bottom:12px;">Предварительная смета</span>
-
-            <div class="price-number" id="estimatePrice">0 ₽</div>
-            <p style="color:var(--muted);font-size:14px;margin:0 0 20px;">
-              Ориентировочная стоимость проекта и монтажа
-            </p>
-
-            <div class="metric-row">
-              <span>Пакет</span>
-              <strong id="displayPackage">Стандарт</strong>
-            </div>
-            <div class="metric-row">
-              <span>Площадь</span>
-              <strong id="displayArea">80 м²</strong>
-            </div>
-            <div class="metric-row">
-              <span>Доп. опции</span>
-              <strong id="displayOptions">3</strong>
-            </div>
-            <div class="metric-row">
-              <span>Монтаж</span>
-              <strong>Входит</strong>
-            </div>
-            <div class="metric-row">
-              <span>Срок</span>
-              <strong>1–3 дня</strong>
+          <!-- Колонка: результат -->
+          <div class="glass" style="padding:28px;display:flex;flex-direction:column;">
+            <div style="font-size:14px;font-weight:600;color:var(--muted);margin-bottom:12px;">
+              Готовый пост
             </div>
 
-            <p style="font-size:13px;color:var(--muted);margin-top:16px;">
-              Расчёт ориентировочный. Точную смету составим после консультации и уточнения планировки.
-            </p>
+            <div id="resultArea"
+                 style="flex:1;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--border);padding:18px;min-height:260px;white-space:pre-wrap;font-size:14px;line-height:1.7;color:var(--muted);overflow-y:auto;">
+              Здесь появится сгенерированный пост...
+            </div>
+
+            <button id="copyBtn" class="btn btn-secondary w-full" style="margin-top:16px;" disabled>
+              📋 Скопировать пост
+            </button>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ═══════════════════════════════════════════════════════════
-         КАК МЫ РАБОТАЕМ
-         ═══════════════════════════════════════════════════════════ -->
-    <section class="section" id="process">
-      <div class="container">
-        <div class="reveal">
-          <div class="section-label"><span class="pill">Процесс</span></div>
-          <h2 class="section-title">Как мы работаем</h2>
-          <p class="section-sub">Прозрачный процесс без сюрпризов: от заявки до обучения.</p>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card reveal">
-            <div class="step-num">1</div>
-            <h3 style="font-size:18px;margin:0 0 8px;">Заявка</h3>
-            <p style="color:var(--muted);font-size:14px;margin:0;">Вы оставляете заявку на сайте. Мы уточняем задачу и бюджет.</p>
-          </div>
-          <div class="step-card reveal">
-            <div class="step-num">2</div>
-            <h3 style="font-size:18px;margin:0 0 8px;">Проект</h3>
-            <p style="color:var(--muted);font-size:14px;margin:0;">Подбираем оборудование и сценарии под вашу планировку.</p>
-          </div>
-          <div class="step-card reveal">
-            <div class="step-num">3</div>
-            <h3 style="font-size:18px;margin:0 0 8px;">Согласование</h3>
-            <p style="color:var(--muted);font-size:14px;margin:0;">Показываем смету, сроки и состав работ без скрытых пунктов.</p>
-          </div>
-          <div class="step-card reveal">
-            <div class="step-num">4</div>
-            <h3 style="font-size:18px;margin:0 0 8px;">Монтаж + обучение</h3>
-            <p style="color:var(--muted);font-size:14px;margin:0;">Устанавливаем, настраиваем и учим пользоваться всей семьёй.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════════
-         ПАКЕТЫ
-         ═══════════════════════════════════════════════════════════ -->
-    <section class="section">
-      <div class="container">
-        <div class="reveal">
-          <div class="section-label"><span class="pill">💰 Цены</span></div>
-          <h2 class="section-title">Пакеты под любой бюджет</h2>
-          <p class="section-sub">Начните с малого и расширяйте систему по мере необходимости.</p>
-        </div>
-
-        <div class="packages-grid">
-          <article class="package-card reveal">
-            <span class="pill" style="margin-bottom:12px;">Старт</span>
-            <h3 style="font-size:24px;margin:0 0 6px;">Базовый</h3>
-            <p style="color:var(--muted);font-size:14px;margin:0 0 16px;">Для небольшой квартиры: свет, безопасность, управление с телефона.</p>
-            <div style="font-size:36px;font-weight:900;letter-spacing:-.04em;">45 000 ₽</div>
-            <ul class="list-none p-0 my-0" style="display:grid;gap:8px;margin:16px 0 20px;">
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Свет и сцены</li>
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Базовые датчики</li>
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Приложение на телефон</li>
-            </ul>
-            <a href="#order" class="btn btn-secondary w-full">Выбрать</a>
-          </article>
-
-          <article class="package-card popular reveal">
-            <span class="pill" style="margin-bottom:12px;">🔥 Самый популярный</span>
-            <h3 style="font-size:24px;margin:0 0 6px;">Стандарт</h3>
-            <p style="color:var(--muted);font-size:14px;margin:0 0 16px;">Баланс комфорта и цены: свет, климат, безопасность и готовые сценарии.</p>
-            <div style="font-size:36px;font-weight:900;letter-spacing:-.04em;">90 000 ₽</div>
-            <ul class="list-none p-0 my-0" style="display:grid;gap:8px;margin:16px 0 20px;">
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Свет, климат, охрана</li>
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Сценарии «Утро / Ночь / Ушёл»</li>
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Обучение семьи</li>
-            </ul>
-            <a href="#order" class="btn btn-primary w-full">Выбрать</a>
-          </article>
-
-          <article class="package-card reveal">
-            <span class="pill" style="margin-bottom:12px;">💎 Максимум</span>
-            <h3 style="font-size:24px;margin:0 0 6px;">Премиум</h3>
-            <p style="color:var(--muted);font-size:14px;margin:0 0 16px;">Полная автоматизация: сценарии, шторы, мультирум, голосовое управление.</p>
-            <div style="font-size:36px;font-weight:900;letter-spacing:-.04em;">160 000 ₽</div>
-            <ul class="list-none p-0 my-0" style="display:grid;gap:8px;margin:16px 0 20px;">
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Расширенная автоматизация</li>
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Шторы, аудио, мультирум</li>
-              <li style="color:var(--muted);font-size:14px;display:flex;gap:8px;">✓ Персональные сценарии</li>
-            </ul>
-            <a href="#order" class="btn btn-secondary w-full">Выбрать</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════════
-         ПОРТФОЛИО
-         ═══════════════════════════════════════════════════════════ -->
-    <section class="section" id="portfolio">
-      <div class="container">
-        <div class="reveal">
-          <div class="section-label"><span class="pill">Наши работы</span></div>
-          <h2 class="section-title">Примеры объектов</h2>
-          <p class="section-sub">Реальные проекты, которыми мы гордимся.</p>
-        </div>
-
-        <div class="portfolio-grid">
-          <article class="glass reveal" style="overflow:hidden;">
-            <div style="height:180px;background:radial-gradient(circle at 25% 30%,rgba(34,211,238,.25),transparent 28%),
-                                              radial-gradient(circle at 75% 20%,rgba(124,58,237,.22),transparent 25%),
-                                              linear-gradient(135deg,#1d2748,#0e1428);
-                        border-bottom:1px solid var(--border);"></div>
-            <div style="padding:18px;">
-              <h3 style="font-size:18px;margin:0 0 6px;">Квартира 72 м²</h3>
-              <p style="color:var(--muted);font-size:14px;margin:0;">Освещение, климат, режим «Ночь» для семьи из трёх человек.</p>
-            </div>
-          </article>
-          <article class="glass reveal" style="overflow:hidden;">
-            <div style="height:180px;background:radial-gradient(circle at 40% 40%,rgba(16,185,129,.18),transparent 25%),
-                                              radial-gradient(circle at 60% 15%,rgba(124,58,237,.25),transparent 22%),
-                                              linear-gradient(135deg,#1d2748,#0e1428);
-                        border-bottom:1px solid var(--border);"></div>
-            <div style="padding:18px;">
-              <h3 style="font-size:18px;margin:0 0 6px;">Таунхаус 140 м²</h3>
-              <p style="color:var(--muted);font-size:14px;margin:0;">Безопасность, шторы, удалённое управление с телефона.</p>
-            </div>
-          </article>
-          <article class="glass reveal" style="overflow:hidden;">
-            <div style="height:180px;background:radial-gradient(circle at 20% 15%,rgba(34,211,238,.28),transparent 25%),
-                                              radial-gradient(circle at 85% 35%,rgba(124,58,237,.22),transparent 25%),
-                                              linear-gradient(135deg,#1d2748,#0e1428);
-                        border-bottom:1px solid var(--border);"></div>
-            <div style="padding:18px;">
-              <h3 style="font-size:18px;margin:0 0 6px;">Дом 240 м²</h3>
-              <p style="color:var(--muted);font-size:14px;margin:0;">Полная автоматизация, мультирум, сценарии по расписанию.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════════
-         ОТЗЫВЫ
-         ═══════════════════════════════════════════════════════════ -->
-    <section class="section">
-      <div class="container">
-        <div class="reveal">
-          <div class="section-label"><span class="pill">⭐ Отзывы</span></div>
-          <h2 class="section-title">Что говорят клиенты</h2>
-          <p class="section-sub">Реальные люди, реальные проекты — никаких постановок.</p>
-        </div>
-
-        <div class="testimonials-grid">
-          <article class="glass reveal" style="padding:22px;">
-            <div style="color:#fbbf24;letter-spacing:2px;margin-bottom:10px;">★★★★★</div>
-            <p style="color:var(--muted);margin:0 0 16px;font-size:15px;">«Сделали всё аккуратно, без пыли и шума. Свет и климат работают идеально. Спасибо!»</p>
-            <div style="font-weight:700;font-size:14px;">Анна</div>
-            <div style="color:var(--muted);font-size:13px;">Квартира, Москва</div>
-          </article>
-          <article class="glass reveal" style="padding:22px;">
-            <div style="color:#fbbf24;letter-spacing:2px;margin-bottom:10px;">★★★★★</div>
-            <p style="color:var(--muted);margin:0 0 16px;font-size:15px;">«Понравилось, что не навязывают лишнего. Подобрали оптимальный набор функций под наш бюджет.»</p>
-            <div style="font-weight:700;font-size:14px;">Игорь</div>
-            <div style="color:var(--muted);font-size:13px;">Таунхаус, МО</div>
-          </article>
-          <article class="glass reveal" style="padding:22px;">
-            <div style="color:#fbbf24;letter-spacing:2px;margin-bottom:10px;">★★★★★</div>
-            <p style="color:var(--muted);margin:0 0 16px;font-size:15px;">«Вся семья пользуется с первого дня. Особенно рады сценам «Кино» и «Утро». Очень удобно!»</p>
-            <div style="font-weight:700;font-size:14px;">Мария</div>
-            <div style="color:var(--muted);font-size:13px;">Дом, Санкт-Петербург</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════════
-         FAQ
-         ═══════════════════════════════════════════════════════════ -->
-    <section class="section" id="faq">
-      <div class="container">
-        <div class="reveal">
-          <div class="section-label"><span class="pill">❓ FAQ</span></div>
-          <h2 class="section-title">Частые вопросы</h2>
-          <p class="section-sub">Отвечаем на то, что волнует большинство клиентов перед заказом.</p>
-        </div>
-
-        <div style="max-width:760px;margin:0 auto;">
-          <details class="faq-item">
-            <summary>Можно ли установить умный дом в уже готовом ремонте?</summary>
-            <div class="answer">
-              Да. Мы подбираем беспроводные решения и аккуратно монтируем оборудование без штробления стен и лишних работ.
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary>Сколько времени занимает монтаж?</summary>
-            <div class="answer">
-              Обычно от 1 до 3 дней в зависимости от площади и сложности системы. В день монтажа вы остаётесь дома.
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary>Можно ли начать с одной функции, а потом расширить систему?</summary>
-            <div class="answer">
-              Да, это один из самых частых сценариев. Клиенты начинают со света и безопасности, а через месяц-два добавляют климат, шторы и аудио.
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary>Что будет, если пропадёт интернет?</summary>
-            <div class="answer">
-              Все базовые сценарии и локальное управление продолжают работать. Система не зависит от облака для повседневных задач.
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary>Даёте ли вы гарантию?</summary>
-            <div class="answer">
-              Да, мы даём 24 месяца гарантии на все работы и оборудование. В течение этого срока бесплатно обслуживаем систему.
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════════
-         CTA
-         ═══════════════════════════════════════════════════════════ -->
-    <section class="section" id="order">
-      <div class="container">
-        <div class="reveal cta-block">
-          <div class="cta-inner">
-            <div>
-              <h2 class="section-title" style="margin-bottom:12px;">
-                Получите расчёт и проект<br />
-                <span style="background:linear-gradient(135deg,var(--accent2),var(--accent1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">умного дома</span>
-              </h2>
-              <p style="color:var(--muted);font-size:17px;margin:0 0 24px;max-width:52ch;">
-                Оставьте заявку — мы свяжемся в течение 30 минут, уточним детали
-                и подготовим индивидуальное предложение.
-              </p>
-              <div class="flex flex-wrap gap-6 mb-4" style="font-size:14px;color:var(--muted);">
-                <span style="display:flex;gap:8px;align-items:center;">✅ Бесплатная консультация</span>
-                <span style="display:flex;gap:8px;align-items:center;">✅ Смета за 1 день</span>
-                <span style="display:flex;gap:8px;align-items:center;">✅ Без навязывания</span>
-              </div>
-            </div>
-
-            <form id="orderForm" class="cta-form">
-              <input type="text" name="name" placeholder="Ваше имя" required />
-              <input type="tel" name="phone" placeholder="+7 (999) 123-45-67" required />
-              <textarea name="message" placeholder="Дополнительная информация (необязательно)"></textarea>
-              <button type="submit" class="btn btn-primary w-full">
-                Отправить заявку
-              </button>
-              <p class="text-sm" style="color:var(--muted);text-align:center;margin:0;">
-                Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных
-              </p>
-            </form>
-          </div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ═══════════════════════════════════════════════════════════
+  <!-- ═══════════════════════════════════════════════════════════════
        ФУТЕР
-       ═══════════════════════════════════════════════════════════ -->
+       ═══════════════════════════════════════════════════════════════ -->
   <footer class="footer">
-    <div class="container flex items-center justify-between gap-4 flex-wrap">
-      <div>© 2026 SmartNest. Умный дом под ключ.</div>
-      <div style="color:var(--muted);">Работаем с квартирами, домами и коммерческими объектами</div>
+    <div class="container" style="text-align:center;">
+      <div>© 2026 SmartNest · Генерация через VseGPT</div>
     </div>
   </footer>
 
   <!-- TOAST -->
   <div class="toast" id="toast"></div>
 
-  <!-- JAVASCRIPT -->
+  <!-- ═══════════════════════════════════════════════════════════════
+       JAVASCRIPT
+       ═══════════════════════════════════════════════════════════════ -->
   <script>
-    const areaInput = document.getElementById('area');
-    const packageSelect = document.getElementById('package');
-    const checkboxes = [...document.querySelectorAll('.check-item input[type="checkbox"]')];
-    const estimatePrice = document.getElementById('estimatePrice');
-    const displayPackage = document.getElementById('displayPackage');
-    const displayArea = document.getElementById('displayArea');
-    const displayOptions = document.getElementById('displayOptions');
+    const form = document.getElementById('generateForm');
+    const topicInput = document.getElementById('topic');
+    const ideaInput = document.getElementById('idea');
+    const authorSelect = document.getElementById('author');
+    const moodSelect = document.getElementById('mood');
+    const resultArea = document.getElementById('resultArea');
+    const copyBtn = document.getElementById('copyBtn');
+    const toast = document.getElementById('toast');
 
-    const packageNames = { 45000: 'Базовый', 90000: 'Стандарт', 160000: 'Премиум' };
-
-    function formatRub(n) {
-      return new Intl.NumberFormat('ru-RU').format(Math.round(n)) + ' ₽';
-    }
-
-    function updateCalculator() {
-      const area = Math.max(20, parseInt(areaInput.value || 0, 10));
-      const pack = parseInt(packageSelect.value, 10);
-      const optionsSum = checkboxes.filter(c => c.checked).reduce((s, c) => s + parseInt(c.value, 10), 0);
-      const optionsCount = checkboxes.filter(c => c.checked).length;
-      const areaCost = area * 1200;
-      const total = pack + areaCost + optionsSum;
-
-      estimatePrice.textContent = formatRub(total);
-      displayPackage.textContent = packageNames[pack] || 'Пакет';
-      displayArea.textContent = area + ' м²';
-      displayOptions.textContent = optionsCount;
-
-      document.getElementById('calcForm').dataset.total = total;
-      document.getElementById('calcForm').dataset.optionsList = checkboxes
-        .filter(c => c.checked)
-        .map(c => c.parentElement.textContent.trim())
-        .join(', ');
-    }
-
-    [areaInput, packageSelect, ...checkboxes].forEach(el => {
-      el.addEventListener('input', updateCalculator);
-      el.addEventListener('change', updateCalculator);
-    });
-    updateCalculator();
+    let currentPost = '';
 
     function showToast(message, type) {
-      const toast = document.getElementById('toast');
       toast.textContent = message;
       toast.className = 'toast toast-' + type + ' show';
-      setTimeout(() => toast.classList.remove('show'), 4500);
+      setTimeout(() => toast.classList.remove('show'), 4000);
     }
 
-    async function submitForm(formId, getData) {
-      const form = document.getElementById(formId);
-      const btn = form.querySelector('button[type="submit"]');
-      const originalText = btn.textContent;
+    // ── Отправка формы ────────────────────────────────────────────────
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
 
+      const idea = ideaInput.value.trim();
+
+      if (!idea) {
+        showToast('⚠️ Заполните основную мысль поста', 'error');
+        ideaInput.focus();
+        return;
+      }
+
+      const btn = form.querySelector('button[type="submit"]');
+      const original = btn.textContent;
       btn.disabled = true;
-      btn.textContent = 'Отправка...';
+      btn.textContent = '⏳ Нейросеть думает...';
 
       try {
-        const data = getData(form);
-        const resp = await fetch('/api/submit', {
+        const resp = await fetch('/api/generate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
+          body: JSON.stringify({
+            topic: topicInput.value.trim(),
+            idea: idea,
+            author: authorSelect.value,
+            mood: moodSelect.value
+          })
         });
-        const result = await resp.json();
 
-        if (result.ok) {
-          showToast('✅ Заявка отправлена! Мы свяжемся с вами в ближайшее время.', 'success');
-          form.reset();
-          if (formId === 'calcForm') updateCalculator();
+        const data = await resp.json();
+
+        if (data.ok) {
+          currentPost = data.post;
+          resultArea.textContent = currentPost;
+          resultArea.style.color = 'var(--text)';
+          copyBtn.disabled = false;
+          showToast('✅ Пост сгенерирован!', 'success');
         } else {
-          showToast('❌ Ошибка: ' + (result.error || 'попробуйте позже'), 'error');
+          showToast('❌ ' + (data.error || 'Ошибка'), 'error');
         }
-      } catch (e) {
-        showToast('❌ Ошибка соединения. Проверьте интернет и попробуйте снова.', 'error');
+      } catch (err) {
+        showToast('❌ Ошибка соединения', 'error');
       } finally {
         btn.disabled = false;
-        btn.textContent = originalText;
+        btn.textContent = original;
       }
-    }
-
-    document.getElementById('calcForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      submitForm('calcForm', (form) => ({
-        name: document.getElementById('calcName').value,
-        phone: document.getElementById('calcPhone').value,
-        area: displayArea.textContent,
-        package: displayPackage.textContent,
-        options: form.dataset.optionsList || '',
-        total: form.dataset.total || '',
-        source: 'calculator'
-      }));
     });
 
-    document.getElementById('orderForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      submitForm('orderForm', (form) => {
-        const fd = new FormData(form);
-        return {
-          name: fd.get('name'),
-          phone: fd.get('phone'),
-          message: fd.get('message') || '',
-          source: 'cta'
-        };
-      });
-    });
+    // ── Копирование ───────────────────────────────────────────────────
+    copyBtn.addEventListener('click', function() {
+      if (!currentPost) return;
 
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+      navigator.clipboard.writeText(currentPost).then(() => {
+        showToast('📋 Пост скопирован', 'success');
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = currentPost;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('📋 Пост скопирован', 'success');
       });
     });
   </script>
