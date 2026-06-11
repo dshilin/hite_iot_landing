@@ -98,7 +98,7 @@ threading.Thread(target=scheduled_posts_worker, daemon=True).start()
 # =============================================================================
 API_KEY = os.getenv("VSEGPT_API_KEY")
 API_URL  = "https://api.vsegpt.ru/v1/chat/completions"
-LLM_MODEL = "gpt-4o-mini"  # можно заменить на gpt-4o-mini, openai/gpt-4o-mini и т.д.
+LLM_MODEL = os.getenv("LLM_MODEL", "gpt-4o-mini")
 
 # =============================================================================
 # Данные авторов блога
