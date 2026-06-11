@@ -1,11 +1,94 @@
 import os
+import json
+import time
+import threading
 import requests
+from datetime import datetime
 from flask import Flask, render_template, request, jsonify
 from dotenv import load_dotenv
 
 load_dotenv()
 
 app = Flask(__name__)
+
+# Файлы для хранения данных
+FAVORITES_FILE = "favorites.json"
+SCHEDULED_FILE = "scheduled_posts.json"
+
+# VK API
+VK_API_KEY = os.getenv("vk_api_key")
+VK_GROUP_ID = os.getenv("vk_group_id")
+
+# ─── Вспомогательные функции для работы с JSON-файлами ─────────────────────
+
+def load_json(path, default=None):
+    if default is None:
+        default = []
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+def save_json(path, data):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+# ─── Публикация в VK ──────────────────────────────────────────────────────
+
+def publish_to_vk(post_text):
+    """Публикует пост на стене сообщества VK. Возвращает (ok, post_id/error)."""
+    if not VK_API_KEY or not VK_GROUP_ID:
+        return False, "Не заданы VK_API_KEY или VK_GROUP_ID в .env"
+
+    url = "https://api.vk.com/method/wall.post"
+    params = {
+        "owner_id": f"-{VK_GROUP_ID}",
+        "message": post_text,
+        "access_token": VK_API_KEY,
+        "v": "5.199",
+    }
+    try:
+        resp = requests.post(url, params=params, timeout=30)
+        data = resp.json()
+        if "error" in data:
+            return False, data["error"].get("error_msg", "Ошибка VK API")
+        post_id = data["response"]["post_id"]
+        return True, post_id
+    except Exception as e:
+        return False, str(e)
+
+# ─── Фоновый планировщик отложенных постов ───────────────────────────────
+
+def scheduled_posts_worker():
+    """Каждые 30 секунд проверяет, не пора ли опубликовать отложенный пост."""
+    while True:
+        try:
+            posts = load_json(SCHEDULED_FILE)
+            now = datetime.now().isoformat()
+            remaining = []
+            published = []
+            for post in posts:
+                if post["publish_at"] <= now:
+                    ok, result = publish_to_vk(post["text"])
+                    if ok:
+                        post["published"] = True
+                        post["published_at"] = now
+                        post["vk_post_id"] = result
+                    else:
+                        post["error"] = result
+                    published.append(post)
+                else:
+                    remaining.append(post)
+
+            if published:
+                save_json(SCHEDULED_FILE, remaining)
+        except Exception:
+            pass
+        time.sleep(30)
+
+# Запускаем планировщик в фоновом потоке
+threading.Thread(target=scheduled_posts_worker, daemon=True).start()
 
 # =============================================================================
 # VseGPT
@@ -212,6 +295,104 @@ def generate():
         return jsonify({"ok": False, "error": "Тайм-аут при обращении к LLM. Попробуйте ещё раз."}), 504
     except Exception as e:
         return jsonify({"ok": False, "error": f"Ошибка: {str(e)}"}), 500
+
+
+# ─── Публикация поста в VK ──────────────────────────────────────────────────
+
+@app.route("/api/publish", methods=["POST"])
+def publish():
+    """Публикует сгенерированный пост в сообществе VK."""
+    body = request.get_json(force=True)
+    text = (body.get("text") or "").strip()
+    if not text:
+        return jsonify({"ok": False, "error": "Нет текста поста"}), 400
+
+    ok, result = publish_to_vk(text)
+    if ok:
+        return jsonify({"ok": True, "post_id": result})
+    return jsonify({"ok": False, "error": result}), 502
+
+
+# ─── Отложенная публикация ──────────────────────────────────────────────────
+
+@app.route("/api/schedule", methods=["POST"])
+def schedule():
+    """Сохраняет пост для отложенной публикации."""
+    body = request.get_json(force=True)
+    text = (body.get("text") or "").strip()
+    publish_at = (body.get("publish_at") or "").strip()
+
+    if not text:
+        return jsonify({"ok": False, "error": "Нет текста поста"}), 400
+    if not publish_at:
+        return jsonify({"ok": False, "error": "Укажите время публикации"}), 400
+
+    try:
+        parsed = datetime.fromisoformat(publish_at)
+        if parsed <= datetime.now():
+            return jsonify({"ok": False, "error": "Время публикации должно быть в будущем"}), 400
+    except ValueError:
+        return jsonify({"ok": False, "error": "Неверный формат даты/времени"}), 400
+
+    posts = load_json(SCHEDULED_FILE)
+    entry = {
+        "id": len(posts) + 1,
+        "text": text,
+        "publish_at": publish_at,
+        "created_at": datetime.now().isoformat(),
+        "published": False,
+    }
+    posts.append(entry)
+    save_json(SCHEDULED_FILE, posts)
+    return jsonify({"ok": True, "scheduled": entry})
+
+
+@app.route("/api/scheduled", methods=["GET"])
+def get_scheduled():
+    """Возвращает список отложенных постов."""
+    posts = load_json(SCHEDULED_FILE)
+    return jsonify({"ok": True, "posts": posts})
+
+
+# ─── Избранное ──────────────────────────────────────────────────────────────
+
+@app.route("/api/favorites", methods=["GET"])
+def get_favorites():
+    """Возвращает список избранных постов."""
+    items = load_json(FAVORITES_FILE)
+    return jsonify({"ok": True, "favorites": items})
+
+
+@app.route("/api/favorites", methods=["POST"])
+def add_favorite():
+    """Добавляет пост в избранное."""
+    body = request.get_json(force=True)
+    text = (body.get("text") or "").strip()
+    if not text:
+        return jsonify({"ok": False, "error": "Нет текста поста"}), 400
+
+    items = load_json(FAVORITES_FILE)
+    entry = {
+        "id": (items[-1]["id"] + 1) if items else 1,
+        "text": text,
+        "topic": body.get("topic", ""),
+        "author": body.get("author", ""),
+        "created_at": datetime.now().isoformat(),
+    }
+    items.append(entry)
+    save_json(FAVORITES_FILE, items)
+    return jsonify({"ok": True, "favorite": entry}), 201
+
+
+@app.route("/api/favorites/<int:fav_id>", methods=["DELETE"])
+def delete_favorite(fav_id):
+    """Удаляет пост из избранного."""
+    items = load_json(FAVORITES_FILE)
+    filtered = [i for i in items if i["id"] != fav_id]
+    if len(filtered) == len(items):
+        return jsonify({"ok": False, "error": "Пост не найден"}), 404
+    save_json(FAVORITES_FILE, filtered)
+    return jsonify({"ok": True})
 
 
 if __name__ == "__main__":

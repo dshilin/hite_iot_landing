@@ -117,9 +117,63 @@
               Здесь появится сгенерированный пост...
             </div>
 
-            <button id="copyBtn" class="btn btn-secondary w-full" style="margin-top:16px;" disabled>
-              📋 Скопировать пост
-            </button>
+            <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+              <button id="copyBtn" class="btn btn-secondary" style="flex:1;" disabled>
+                📋 Копировать
+              </button>
+              <button id="favoriteBtn" class="btn btn-secondary" style="flex:1;" disabled>
+                ❤️ В избранное
+              </button>
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;">
+              <button id="publishBtn" class="btn btn-primary" style="flex:1;" disabled>
+                📢 Опубликовать пост
+              </button>
+            </div>
+
+            <details id="scheduleSection" style="margin-top:16px;">
+              <summary style="cursor:pointer;font-size:14px;font-weight:600;color:var(--muted);padding:8px 0;">
+                ⏰ Запланировать отложенную публикацию
+              </summary>
+              <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;">
+                <input id="scheduleDate" type="datetime-local"
+                       style="flex:1;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);font:inherit;font-size:14px;"
+                       min="" />
+                <button id="scheduleBtn" class="btn btn-secondary btn-sm" disabled>
+                  📅 Запланировать
+                </button>
+              </div>
+            </details>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         ИЗБРАННОЕ И ЗАПЛАНИРОВАННЫЕ
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="section" style="padding-top:20px;">
+      <div class="container" style="max-width:840px;">
+        <div style="display:flex;gap:20px;flex-wrap:wrap;">
+
+          <div class="glass" style="flex:1;min-width:280px;padding:24px;">
+            <div style="font-size:14px;font-weight:600;color:var(--muted);margin-bottom:12px;">
+              ❤️ Избранные посты
+            </div>
+            <div id="favoritesList" style="display:flex;flex-direction:column;gap:8px;">
+              <div style="color:var(--muted);font-size:13px;">Пока нет избранных постов</div>
+            </div>
+          </div>
+
+          <div class="glass" style="flex:1;min-width:280px;padding:24px;">
+            <div style="font-size:14px;font-weight:600;color:var(--muted);margin-bottom:12px;">
+              ⏰ Запланированные посты
+            </div>
+            <div id="scheduledList" style="display:flex;flex-direction:column;gap:8px;">
+              <div style="color:var(--muted);font-size:13px;">Нет запланированных постов</div>
+            </div>
           </div>
 
         </div>
@@ -151,14 +205,28 @@
     const moodSelect = document.getElementById('mood');
     const resultArea = document.getElementById('resultArea');
     const copyBtn = document.getElementById('copyBtn');
+    const publishBtn = document.getElementById('publishBtn');
+    const favoriteBtn = document.getElementById('favoriteBtn');
+    const scheduleBtn = document.getElementById('scheduleBtn');
+    const scheduleDate = document.getElementById('scheduleDate');
     const toast = document.getElementById('toast');
 
     let currentPost = '';
+    let currentTopic = '';
+    let currentAuthor = '';
 
     function showToast(message, type) {
       toast.textContent = message;
       toast.className = 'toast toast-' + type + ' show';
       setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+
+    function setActionsDisabled(disabled) {
+      copyBtn.disabled = disabled;
+      publishBtn.disabled = disabled;
+      favoriteBtn.disabled = disabled;
+      if (disabled) { scheduleBtn.disabled = true; }
+      else { scheduleBtn.disabled = !scheduleDate.value; }
     }
 
     // ── Отправка формы ────────────────────────────────────────────────
@@ -194,9 +262,11 @@
 
         if (data.ok) {
           currentPost = data.post;
+          currentTopic = topicInput.value.trim();
+          currentAuthor = authorSelect.value;
           resultArea.textContent = currentPost;
           resultArea.style.color = 'var(--text)';
-          copyBtn.disabled = false;
+          setActionsDisabled(false);
           showToast('✅ Пост сгенерирован!', 'success');
         } else {
           showToast('❌ ' + (data.error || 'Ошибка'), 'error');
@@ -212,7 +282,6 @@
     // ── Копирование ───────────────────────────────────────────────────
     copyBtn.addEventListener('click', function() {
       if (!currentPost) return;
-
       navigator.clipboard.writeText(currentPost).then(() => {
         showToast('📋 Пост скопирован', 'success');
       }).catch(() => {
@@ -226,6 +295,169 @@
         document.body.removeChild(ta);
         showToast('📋 Пост скопирован', 'success');
       });
+    });
+
+    // ── Публикация в VK ───────────────────────────────────────────────
+    publishBtn.addEventListener('click', async function() {
+      if (!currentPost) return;
+      publishBtn.disabled = true;
+      publishBtn.textContent = '⏳ Публикуем...';
+      try {
+        const resp = await fetch('/api/publish', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: currentPost })
+        });
+        const data = await resp.json();
+        if (data.ok) {
+          showToast('✅ Пост опубликован в VK!', 'success');
+        } else {
+          showToast('❌ ' + (data.error || 'Ошибка'), 'error');
+        }
+      } catch (err) {
+        showToast('❌ Ошибка соединения', 'error');
+      } finally {
+        publishBtn.disabled = false;
+        publishBtn.textContent = '📢 Опубликовать пост';
+      }
+    });
+
+    // ── Избранное ─────────────────────────────────────────────────────
+    favoriteBtn.addEventListener('click', async function() {
+      if (!currentPost) return;
+      favoriteBtn.disabled = true;
+      favoriteBtn.textContent = '⏳ Сохраняем...';
+      try {
+        const resp = await fetch('/api/favorites', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: currentPost,
+            topic: currentTopic,
+            author: currentAuthor
+          })
+        });
+        const data = await resp.json();
+        if (data.ok) {
+          showToast('✅ Пост сохранён в избранное!', 'success');
+          loadFavorites();
+        } else {
+          showToast('❌ ' + (data.error || 'Ошибка'), 'error');
+        }
+      } catch (err) {
+        showToast('❌ Ошибка соединения', 'error');
+      } finally {
+        favoriteBtn.disabled = false;
+        favoriteBtn.textContent = '❤️ В избранное';
+      }
+    });
+
+    // ── Отложенная публикация ─────────────────────────────────────────
+    scheduleDate.addEventListener('input', function() {
+      if (currentPost) {
+        scheduleBtn.disabled = !scheduleDate.value;
+      }
+    });
+
+    scheduleBtn.addEventListener('click', async function() {
+      if (!currentPost || !scheduleDate.value) return;
+      scheduleBtn.disabled = true;
+      scheduleBtn.textContent = '⏳ Сохраняем...';
+      try {
+        const dt = new Date(scheduleDate.value);
+        const resp = await fetch('/api/schedule', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: currentPost,
+            publish_at: dt.toISOString()
+          })
+        });
+        const data = await resp.json();
+        if (data.ok) {
+          showToast('✅ Пост запланирован!', 'success');
+          loadScheduled();
+          scheduleDate.value = '';
+        } else {
+          showToast('❌ ' + (data.error || 'Ошибка'), 'error');
+        }
+      } catch (err) {
+        showToast('❌ Ошибка соединения', 'error');
+      } finally {
+        scheduleBtn.disabled = false;
+        scheduleBtn.textContent = '📅 Запланировать';
+      }
+    });
+
+    // ── Загрузка избранного ───────────────────────────────────────────
+    async function loadFavorites() {
+      try {
+        const resp = await fetch('/api/favorites');
+        const data = await resp.json();
+        const list = document.getElementById('favoritesList');
+        if (!data.ok || !data.favorites.length) {
+          list.innerHTML = '<div style="color:var(--muted);font-size:13px;">Пока нет избранных постов</div>';
+          return;
+        }
+        list.innerHTML = data.favorites.map(fav => `
+          <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);font-size:13px;line-height:1.5;">
+            <div style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:6px;color:var(--text);">${fav.text}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="color:var(--muted);font-size:11px;">${new Date(fav.created_at).toLocaleString('ru-RU')}</span>
+              <button onclick="deleteFavorite(${fav.id})" style="background:none;border:none;color:#f87171;cursor:pointer;font-size:13px;padding:2px 6px;">✕</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (_) {}
+    }
+
+    async function deleteFavorite(id) {
+      try {
+        const resp = await fetch('/api/favorites/' + id, { method: 'DELETE' });
+        const data = await resp.json();
+        if (data.ok) {
+          showToast('🗑️ Удалено из избранного', 'success');
+          loadFavorites();
+        }
+      } catch (_) {}
+    }
+
+    // ── Загрузка запланированных ──────────────────────────────────────
+    async function loadScheduled() {
+      try {
+        const resp = await fetch('/api/scheduled');
+        const data = await resp.json();
+        const list = document.getElementById('scheduledList');
+        if (!data.ok || !data.posts.length) {
+          list.innerHTML = '<div style="color:var(--muted);font-size:13px;">Нет запланированных постов</div>';
+          return;
+        }
+        const now = new Date();
+        list.innerHTML = data.posts.map(p => {
+          const pubDate = new Date(p.publish_at);
+          const isPast = pubDate <= now;
+          const status = p.published ? '✅ Опубликован' :
+                         p.error ? `❌ Ошибка: ${p.error}` :
+                         isPast ? '⏳ Ожидает публикации' : `📅 ${pubDate.toLocaleString('ru-RU')}`;
+          return `
+            <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);font-size:13px;line-height:1.5;">
+              <div style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:6px;color:var(--text);">${p.text}</div>
+              <div style="color:${p.published ? 'var(--accent3)' : 'var(--muted)'};font-size:11px;">${status}</div>
+            </div>
+          `;
+        }).join('');
+      } catch (_) {}
+    }
+
+    // ── Инициализация при загрузке ─────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', function() {
+      loadFavorites();
+      loadScheduled();
+      // Устанавливаем минимальное время для datetime-local (сейчас + 5 мин)
+      const now = new Date();
+      now.setMinutes(now.getMinutes() + 5);
+      const minStr = now.toISOString().slice(0, 16);
+      scheduleDate.setAttribute('min', minStr);
     });
   </script>
 

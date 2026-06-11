@@ -921,6 +921,35 @@ img { max-width: 100%; }
 }
 
 /* ═══════════════════════════════════════════════════════════════
+   SCHEDULER / DETAILS
+   ═══════════════════════════════════════════════════════════════ */
+details summary {
+  list-style: none;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details summary::after {
+  content: "▶";
+  font-size: 12px;
+  margin-left: 8px;
+  color: var(--muted);
+  transition: transform .2s ease;
+  display: inline-block;
+}
+
+details[open] summary::after {
+  transform: rotate(90deg);
+}
+
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+  cursor: pointer;
+}
+
+/* ═══════════════════════════════════════════════════════════════
    RESPONSIVE
    ═══════════════════════════════════════════════════════════════ */
 @media (max-width: 1024px) {

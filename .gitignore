@@ -5,4 +5,6 @@ venv/
 .venv/
 service-account.json
 orders.json
+favorites.json
+scheduled_posts.json
 .gigacode/
